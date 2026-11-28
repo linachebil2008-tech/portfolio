@@ -1,0 +1,94 @@
+/* Charte : rose poudré, caramel, noir */
+:root{
+  --rose:#F8D7DD; --rose-fonce:#dea2ae; --caramel:#bdb9b5; --caramel-fonce:#c7ac97; --noir:#161616; --blanc:#FFF8F9;
+  --fond:var(--blanc); --texte:var(--noir); --carte:#fff; --bordure:var(--rose-fonce);
+  --police-titre:'Fraunces',Georgia,serif; --police-texte:'Outfit',Arial,sans-serif;
+}
+[data-theme="dark"]{ --fond:var(--noir); --texte:#F6E9EC; --carte:#242020; --bordure:var(--caramel); }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--police-texte);background:var(--fond);color:var(--texte);line-height:1.65;transition:background .3s,color .3s}
+h1,h2,h3{font-family:var(--police-titre);line-height:1.2;margin:0 0 .6em}
+h1{font-size:clamp(2rem,5vw,3.2rem)} h2{font-size:1.8rem} h3{font-size:1.2rem}
+img{max-width:100%;display:block}
+a{color:var(--caramel-fonce);transition:color .2s}
+[data-theme="dark"] a{color:var(--caramel)}
+a:hover{color:var(--caramel)}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+main{max-width:1000px;margin:0 auto;padding:2rem 1.2rem}
+section{margin-bottom:3rem}
+
+/* En-tête (Flexbox) */
+header{background:var(--rose);color:var(--noir);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.5rem;border-bottom:4px solid var(--caramel)}
+header .logo{font-family:var(--police-titre);font-weight:700;font-size:1.4rem;color:var(--noir);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+nav a{color:var(--noir);text-decoration:none;padding:.4rem .9rem;border-radius:999px;transition:background .2s,color .2s}
+nav a:hover{background:var(--caramel);color:#fff}
+nav a.active{background:var(--noir);color:var(--rose)}
+#theme-toggle{background:transparent;border:2px solid var(--noir);color:var(--noir);border-radius:999px;padding:.35rem .9rem;font:inherit;cursor:pointer;transition:background .2s,color .2s}
+#theme-toggle:hover{background:var(--noir);color:var(--rose)}
+
+/* Boutons */
+.btn,button.btn{display:inline-block;background:var(--caramel);color:#fff;border:0;padding:.7rem 1.6rem;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--noir);color:var(--rose);transform:translateY(-2px)}
+[data-theme="dark"] .btn:hover{background:var(--rose);color:var(--noir)}
+
+/* Accueil */
+.presentation{display:flex;flex-wrap:wrap;align-items:center;gap:2rem}
+.presentation img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:6px solid var(--rose);box-shadow:10px 10px 0 var(--caramel)}
+.presentation div{flex:1 1 320px}
+.slogan{color:var(--caramel-fonce);font-size:1.3rem;font-family:var(--police-titre)}
+[data-theme="dark"] .slogan{color:var(--caramel)}
+
+/* Grilles et cartes (Grid) */
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem}
+.grille.deux{grid-template-columns:repeat(2,1fr)}
+.carte{background:var(--carte);border:2px solid var(--bordure);border-radius:14px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.carte:hover{transform:translateY(-6px);box-shadow:6px 6px 0 var(--caramel)}
+.carte .contenu{padding:1rem 1.2rem 1.3rem}
+.carte img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none;margin:.6rem 0}
+.tags li{background:var(--rose);color:var(--noir);border-radius:999px;padding:.1rem .7rem;font-size:.85rem}
+.date{font-size:.9rem;opacity:.8}
+
+/* Compétences */
+.barre{margin-bottom:1rem}
+.barre span{display:flex;justify-content:space-between;font-weight:600}
+.barre progress{width:100%;height:14px;appearance:none;-webkit-appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--rose)}
+.barre progress::-webkit-progress-bar{background:var(--rose)}
+.barre progress::-webkit-progress-value{background:var(--caramel)}
+.barre progress::-moz-progress-bar{background:var(--caramel)}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;list-style:none}
+.badges li{background:var(--noir);color:var(--rose);padding:.3rem 1rem;border-radius:999px}
+[data-theme="dark"] .badges li{background:var(--rose);color:var(--noir)}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:4px solid var(--caramel)}
+.timeline li{position:relative;margin-bottom:1.5rem;padding-left:1rem}
+.timeline li::before{content:"";position:absolute;left:-2.2rem;top:.4rem;width:16px;height:16px;border-radius:50%;background:var(--rose);border:4px solid var(--caramel)}
+.timeline strong{display:block;font-family:var(--police-titre)}
+
+/* Formulaire */
+form{display:grid;gap:1rem;max-width:600px}
+label{font-weight:600;display:block;margin-bottom:.25rem}
+input,select,textarea{width:100%;padding:.7rem;border:2px solid var(--bordure);border-radius:10px;font:inherit;background:var(--carte);color:var(--texte);transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--caramel)}
+.erreur{color:#B3213F;font-size:.9rem;min-height:1.2em;display:block}
+[data-theme="dark"] .erreur{color:#FF8FA6}
+input.invalide,select.invalide,textarea.invalide{border-color:#B3213F}
+#confirmation{background:var(--rose);color:var(--noir);padding:1rem;border-radius:10px;border-left:6px solid var(--caramel)}
+#confirmation[hidden]{display:none}
+
+/* Pied de page */
+footer{background:var(--noir);color:var(--rose);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1.2rem 1.5rem;border-top:4px solid var(--caramel)}
+footer p{margin:0}
+footer nav a{color:var(--rose)}
+footer nav a:hover{color:#fff}
+
+/* Responsive */
+@media (max-width:900px){ main{padding:1.5rem 1rem} .grille.deux{grid-template-columns:1fr} }
+@media (max-width:600px){
+  header,footer{flex-direction:column;align-items:flex-start}
+  .presentation{justify-content:center;text-align:center}
+  .presentation img{width:170px;height:170px}
+  nav a{padding:.35rem .7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

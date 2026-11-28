@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact – Lina Chebil</title>
+    <link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Outfit:wght@400;600&display=swap'>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body id="haut">
+    <header>
+        <a href="index.html" class="logo">Lina Chebil</a>
+        <nav aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="competences.html">Compétences &amp; Parcours</a>
+            <a href="realisations.html">Réalisations</a>
+            <a href="contact.html" class="active" aria-current="page">Contact</a>
+            <button id="theme-toggle" type="button" aria-label="Changer de thème">🌙 Mode sombre</button>
+        </nav>
+    </header>
+    <main>
+        <h1>Me contacter</h1>
+        <section class="grille deux">
+            <form id="form-contact" novalidate>
+                <div><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="family-name"><span class="erreur" id="err-nom"></span></div>
+                <div><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name"><span class="erreur" id="err-prenom"></span></div>
+                <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"><span class="erreur" id="err-email"></span></div>
+                <div>
+                    <label for="objet">Objet</label>
+                    <select id="objet" name="objet">
+                        <option value="">Choisir un objet</option>
+                        <option>Proposition de stage</option>
+                        <option>Projet web</option>
+                        <option>Question</option>
+                        <option>Autre</option>
+                    </select>
+                    <span class="erreur" id="err-objet"></span>
+                </div>
+                <div><label for="message">Message</label><textarea id="message" name="message" rows="6"></textarea><span class="erreur" id="err-message"></span></div>
+                <button type="submit" class="btn">Envoyer</button>
+                <p id="confirmation" hidden role="status">Merci, ton message a bien été envoyé.</p>
+            </form>
+            <aside>
+                <h2>Coordonnées</h2>
+                <p>Email : <a href="mailto:lina.chebil2008@gmail.com">lina.chebil2008@gmail.com</a></p>
+                <p>Ville : Téboulba (Monastir), Tunisie</p>
+                <p><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></p>
+            </aside>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026, Lina Chebil</p>
+        <nav aria-label="Réseaux et liens">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a>
+            <a href="#haut">Retour en haut</a>
+        </nav>
+    </footer>
+</body>
+</html>
