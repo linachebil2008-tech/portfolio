@@ -1,10 +1,19 @@
-/* Charte : rose poudré, caramel, noir */
+/* Charte : rose poudré et bordeaux */
 :root{
-  --rose:#F8D7DD; --rose-fonce:#dea2ae; --caramel:#bdb9b5; --caramel-fonce:#c7ac97; --noir:#161616; --blanc:#FFF8F9;
+  --rose:#FBE1E6; --rose-fonce:#E6A9B6; --caramel:#8E2D4B; --caramel-fonce:#6E1F38; --noir:#1F1215; --blanc:#FFF9FA;
   --fond:var(--blanc); --texte:var(--noir); --carte:#fff; --bordure:var(--rose-fonce);
   --police-titre:'Fraunces',Georgia,serif; --police-texte:'Outfit',Arial,sans-serif;
 }
-[data-theme="dark"]{ --fond:var(--noir); --texte:#F6E9EC; --carte:#242020; --bordure:var(--caramel); }
+[data-theme="dark"]{ --fond:var(--noir); --texte:#F8E9EC; --carte:#2D1A1F; --bordure:#C9788C; --caramel:#E58AA3; }
+
+/* Lisibilité en mode sombre : l'accent devient un rose clair, donc texte foncé dessus */
+[data-theme="dark"] .btn{color:var(--noir)}
+[data-theme="dark"] nav a:hover{color:var(--noir)}
+[data-theme="dark"] footer nav a:hover{color:var(--noir)}
+/* Lisibilité en mode sombre : le rose d'accent est clair, donc texte noir dessus */
+[data-theme="dark"] .btn{color:var(--noir)}
+[data-theme="dark"] nav a:hover{color:var(--noir)}
+[data-theme="dark"] footer nav a:hover{color:var(--noir)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--police-texte);background:var(--fond);color:var(--texte);line-height:1.65;transition:background .3s,color .3s}
@@ -82,6 +91,16 @@ footer{background:var(--noir);color:var(--rose);display:flex;flex-wrap:wrap;gap:
 footer p{margin:0}
 footer nav a{color:var(--rose)}
 footer nav a:hover{color:#fff}
+/* Certificats */
+.certificats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.certificats li{background:var(--carte);border:2px solid var(--bordure);border-radius:14px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.certificats li:hover{transform:translateY(-6px);box-shadow:6px 6px 0 var(--caramel)}
+.certificats img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:4px solid var(--caramel)}
+.certificats .contenu{padding:1rem 1.2rem 1.3rem}
+.certificats h3{margin:0 0 .3rem}
+.certificats .organisme{color:var(--caramel-fonce);font-weight:600;margin:0}
+[data-theme="dark"] .certificats .organisme{color:var(--caramel)}
+.certificats .date{margin:.3rem 0 0}
 
 /* Responsive */
 @media (max-width:900px){ main{padding:1.5rem 1rem} .grille.deux{grid-template-columns:1fr} }

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="control.js"></script>
+</head>
+<body>
+    <form action="" onsubmit="return false">
+        <fieldset>
+            <legend>calculateur de score pour l'admission en mastére</legend>
+          <pre>
+            moyenne premiere année license             <input type="text" id="l1"><br>
+            moyenne deuxieme année license             <input type="text" id="l2"><br>
+            moyenne troisiéme année license            <input type="text" id="l3"> 
+             mention<select name="" id="li">
+                <option value="a1">selectionner</option>
+                <option value="a2">assez bien</option>
+                <option value="a3">bien</option>
+                <option value="a4">tres bien</option>
+            </select><br>
+          
+            nombre d'admission a la session de controle<input type="number" id="adm"><br>
+            nombre de redoublement                     <input type="number" id="red"><br>
+            dipolme supplementaire                     <input type="radio" name="r"  checked>non <input type="radio" name="r" id="rd"> oui<br>
+                                            captcha:   <input type="text" disabled id="aff"> <input type="button" value="actualiser" onclick="genererCaptcha()">
+            <p>combien de chiffres dans la zone de captcha:</p>
+                                            réponse:   <input type="text"> <br>
+                                                  <input type="submit" value="calculer score" onclick="CalculScore()" ><input type="reset" value="annuler">
+            votre score est egale: <label for="" id="res"></label>   
+          </pre>
+          
+
+        </fieldset>
+    </form>
+</body>
+</html>
