@@ -1,14 +1,14 @@
-/* script.js : validation du formulaire + interaction personnalisée */
+/* script.js : validation du formulaire + envoi par email + mode sombre */
 
 document.addEventListener('DOMContentLoaded', function () {
-  
-  /* ===== Interaction n° 0 : mode sombre / clair (mémorisé avec localStorage) ===== */
+
+  /* ===== Mode sombre / clair (mémorisé avec localStorage) ===== */
   var bouton = document.getElementById('theme-toggle');
   var racine = document.documentElement;
 
   function appliquerTheme(theme) {
     racine.setAttribute('data-theme', theme);
-    bouton.textContent = theme === 'dark' ? '☀️ Mode clair' : '🌙 Mode sombre';       
+    bouton.textContent = theme === 'dark' ? '☀️ Mode clair' : '🌙 Mode sombre';
   }
 
   var themeSauvegarde = 'light';
@@ -21,14 +21,14 @@ document.addEventListener('DOMContentLoaded', function () {
     try { localStorage.setItem('theme', nouveau); } catch (e) {}
   });
 
-  /* ===== Validation du formulaire de contact ===== */
+  /* ===== Formulaire de contact ===== */
   var form = document.getElementById('form-contact');
   if (!form) return; // on n'est pas sur la page contact
 
   var confirmation = document.getElementById('confirmation');
+  var boutonEnvoyer = form.querySelector('button[type="submit"]');
   var regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  // Affiche ou efface le message d'erreur sous un champ
   function erreur(id, message) {
     var champ = document.getElementById(id);
     document.getElementById('err-' + id).textContent = message;
@@ -55,12 +55,33 @@ document.addEventListener('DOMContentLoaded', function () {
     return ok;
   }
 
-  form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     confirmation.hidden = true;
-    if (valider()) {
-      confirmation.hidden = false; // message de confirmation
-      form.reset();                // formulaire vidé
+    if (!valider()) return;
+
+    boutonEnvoyer.disabled = true;
+    boutonEnvoyer.textContent = 'Envoi en cours…';
+
+    try {
+      var reponse = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      var resultat = await reponse.json();
+
+      if (reponse.ok && resultat.success) {
+        confirmation.hidden = false; // message de confirmation
+        form.reset();                // formulaire vidé
+      } else {
+        alert("Erreur lors de l'envoi. Réessaie plus tard.");
+      }
+    } catch (err) {
+      alert("Problème de connexion. Réessaie plus tard.");
     }
+
+    boutonEnvoyer.disabled = false;
+    boutonEnvoyer.textContent = 'Envoyer';
   });
 });

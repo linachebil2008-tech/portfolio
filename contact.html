@@ -22,7 +22,10 @@
     <main>
         <h1>Me contacter</h1>
         <section class="grille deux">
-            <form id="form-contact" novalidate>
+        <form id="form-contact" novalidate action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="cc352a5a-7e62-4044-989e-54dfd15c4573">
+            <input type="hidden" name="subject" value="Nouveau message depuis mon portfolio">
+            <input type="checkbox" name="botcheck" style="display:none">
                 <div><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="family-name"><span class="erreur" id="err-nom"></span></div>
                 <div><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name"><span class="erreur" id="err-prenom"></span></div>
                 <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"><span class="erreur" id="err-email"></span></div>
@@ -45,7 +48,7 @@
                 <h2>Coordonnées</h2>
                 <p>Email : <a href="mailto:lina.chebil2008@gmail.com">lina.chebil2008@gmail.com</a></p>
                 <p>Ville : Téboulba (Monastir), Tunisie</p>
-                <p><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></p>
+                <p><a href="https://www.linkedin.com/in/lina-chebil-2b897b452" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/linachebil2008-tech/" target="_blank" rel="noopener">GitHub</a></p>
             </aside>
         </section>
     </main>
@@ -53,7 +56,7 @@
         <p>© 2026, Lina Chebil</p>
         <nav aria-label="Réseaux et liens">
             <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/linachebil2008-tech/" target="_blank" rel="noopener">GitHub</a>
             <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a>
             <a href="#haut">Retour en haut</a>
         </nav>
