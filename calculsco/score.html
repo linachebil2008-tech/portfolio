@@ -1,38 +1,52 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calculateur de score</title>
     <script src="control.js"></script>
 </head>
 <body>
     <form action="" onsubmit="return false">
         <fieldset>
-            <legend>calculateur de score pour l'admission en mastére</legend>
-          <pre>
-            moyenne premiere année license             <input type="text" id="l1"><br>
-            moyenne deuxieme année license             <input type="text" id="l2"><br>
-            moyenne troisiéme année license            <input type="text" id="l3"> 
-             mention<select name="" id="li">
-                <option value="a1">selectionner</option>
-                <option value="a2">assez bien</option>
-                <option value="a3">bien</option>
-                <option value="a4">tres bien</option>
-            </select><br>
-          
-            nombre d'admission a la session de controle<input type="number" id="adm"><br>
-            nombre de redoublement                     <input type="number" id="red"><br>
-            dipolme supplementaire                     <input type="radio" name="r"  checked>non <input type="radio" name="r" id="rd"> oui<br>
-                                            captcha:   <input type="text" disabled id="aff"> <input type="button" value="actualiser" onclick="genererCaptcha()">
-            <p>combien de chiffres dans la zone de captcha:</p>
-                                            réponse:   <input type="text"> <br>
-                                                  <input type="submit" value="calculer score" onclick="CalculScore()" ><input type="reset" value="annuler">
-            votre score est egale: <label for="" id="res"></label>   
-          </pre>
-          
+            <legend>Calculateur de score pour l'admission en master</legend>
+            <pre>
+Moyenne de première année de licence       <input type="text" id="l1"><br>
+Moyenne de deuxième année de licence       <input type="text" id="l2"><br>
+Moyenne de troisième année de licence      <input type="text" id="l3"><br>
 
+Mention :
+<select name="" id="li">
+    <option value="a1">Sélectionner</option>
+    <option value="a2">Assez bien</option>
+    <option value="a3">Bien</option>
+    <option value="a4">Très bien</option>
+</select><br>
+
+Nombre d'admissions à la session de contrôle
+<input type="number" id="adm"><br>
+
+Nombre de redoublements                    <input type="number" id="red"><br>
+
+Diplôme supplémentaire :
+<input type="radio" name="r" checked> Non
+<input type="radio" name="r" id="rd"> Oui<br>
+
+Captcha :
+<input type="text" disabled id="aff">
+<input type="button" value="Actualiser" onclick="genererCaptcha()">
+
+<p>Combien de chiffres y a-t-il dans la zone du captcha ?</p>
+
+Réponse : <input type="text"><br>
+
+<input type="submit" value="Calculer le score" onclick="CalculScore()">
+<input type="reset" value="Annuler">
+
+Votre score est égal à : <label id="res"></label>
+            </pre>
         </fieldset>
     </form>
 </body>
